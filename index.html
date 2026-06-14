@@ -5,136 +5,312 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy | AI Water Tracker</title>
     <style>
-        /* Premium, Minimalist Aesthetic */
+        /* Premium, Clean Water Aesthetic */
         :root {
-            --bg-color: #0a0a0a;
-            --card-bg: #141414;
-            --text-main: #ffffff;
-            --text-muted: #888888;
-            --accent-blue: #00A3FF;
-            --border-color: rgba(255, 255, 255, 0.08);
+            --bg-top: #ffffff;
+            --bg-bottom: #e0f2fe; /* Light water tint */
+            --card-bg: rgba(255, 255, 255, 0.7);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent-blue: #0ea5e9;
+            --accent-glow: rgba(14, 165, 233, 0.4);
+            --border-color: rgba(14, 165, 233, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            background-color: var(--bg-color);
+            background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
             color: var(--text-main);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
+            overflow-x: hidden;
+            min-height: 100vh;
         }
 
+        /* Rain Canvas & Cursor */
+        #rain-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        #custom-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Layout Container */
         .container {
-            max-width: 700px;
-            width: 100%;
-            padding: 80px 20px;
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 100px 20px;
         }
 
+        /* Typography & Animations */
         h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
+            font-size: 3.5rem;
+            font-weight: 800;
             margin-bottom: 10px;
-            letter-spacing: -0.03em;
+            letter-spacing: -0.04em;
+            color: #0284c7;
         }
 
         .subtitle {
             color: var(--text-muted);
             font-size: 1.2rem;
-            margin-bottom: 60px;
+            margin-bottom: 80px;
+            font-weight: 500;
         }
 
-        /* Interactive Promise Cards */
+        h2 {
+            font-size: 2rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: #0369a1;
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Interactive Cards */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-bottom: 60px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 80px;
         }
 
         .card {
-            background-color: var(--card-bg);
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
             border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 30px 20px;
+            border-radius: 20px;
+            padding: 40px 25px;
             text-align: center;
-            transition: transform 0.3s ease, border-color 0.3s ease;
-            cursor: default;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            position: relative;
+            overflow: hidden;
         }
 
         .card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-10px);
             border-color: var(--accent-blue);
+            box-shadow: 0 20px 40px rgba(14, 165, 233, 0.1);
         }
 
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(255,255,255,0.8));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover::before { opacity: 1; }
+
         .card-icon {
-            font-size: 2rem;
-            margin-bottom: 15px;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
         }
 
         .card-title {
-            font-weight: 600;
-            font-size: 1.1rem;
+            font-weight: 700;
+            font-size: 1.2rem;
             margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
         }
 
         .card-text {
             color: var(--text-muted);
-            font-size: 0.9rem;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 2;
         }
 
-        /* Interactive Widgets / Accordions */
-        .widget-section {
-            margin-bottom: 60px;
+        /* Data Flow Widget */
+        .data-widget {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 80px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
         }
 
-        .widget-title {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 10px;
-        }
-
-        .accordion {
-            background-color: var(--card-bg);
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
             border: 1px solid var(--border-color);
             border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .toggle-container:hover {
+            border-color: var(--accent-blue);
+        }
+
+        .toggle-label {
+            font-weight: 600;
+        }
+
+        .toggle-switch {
+            width: 50px; height: 28px;
+            background: #cbd5e1;
+            border-radius: 30px;
+            position: relative;
+            transition: background 0.3s;
+        }
+
+        .toggle-knob {
+            width: 22px; height: 22px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px; left: 3px;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .toggle-container.on .toggle-switch { background: var(--accent-blue); }
+        .toggle-container.on .toggle-knob { transform: translateX(22px); }
+
+        .widget-result {
+            padding: 20px;
+            border-radius: 12px;
+            background: #f0f9ff;
+            color: #0369a1;
+            font-weight: 500;
+            text-align: center;
+            opacity: 0.8;
+            transition: all 0.3s;
+        }
+
+        /* Simple English Translator Widget */
+        .translator-box {
+            background: linear-gradient(145deg, #ffffff, #f0f9ff);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 50px;
+            text-align: center;
+            margin-bottom: 80px;
+            box-shadow: 0 15px 35px rgba(14, 165, 233, 0.05);
+        }
+
+        .translator-toggle {
+            background: #ffffff;
+            color: var(--accent-blue);
+            border: 2px solid var(--accent-blue);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.1);
+        }
+
+        .translator-toggle:hover {
+            background: var(--accent-blue);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        #legal-text {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            font-family: Georgia, serif;
+            font-size: 1.1rem;
+        }
+
+        #simple-text {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #0369a1;
+            display: none;
+        }
+
+        /* Accordions */
+        .accordion {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
             margin-bottom: 15px;
             overflow: hidden;
+            backdrop-filter: blur(5px);
         }
 
         .accordion-header {
-            padding: 20px;
+            padding: 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             cursor: pointer;
-            font-weight: 500;
+            font-weight: 600;
+            font-size: 1.1rem;
             transition: background-color 0.2s ease;
         }
 
         .accordion-header:hover {
-            background-color: rgba(255, 255, 255, 0.02);
+            background-color: rgba(255, 255, 255, 0.5);
         }
 
         .accordion-content {
-            padding: 0 20px;
+            padding: 0 25px;
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.4s ease, padding 0.4s ease;
+            transition: max-height 0.5s ease, padding 0.5s ease;
             color: var(--text-muted);
+            line-height: 1.8;
         }
 
         .accordion.active .accordion-content {
-            padding: 0 20px 20px 20px;
-            max-height: 200px;
+            padding: 0 25px 25px 25px;
+            max-height: 300px;
         }
 
         .accordion-icon {
             color: var(--accent-blue);
-            font-weight: bold;
+            font-size: 1.5rem;
             transition: transform 0.3s ease;
         }
 
@@ -142,147 +318,275 @@
             transform: rotate(45deg);
         }
 
-        /* Simple English Translator Widget */
-        .translator-box {
-            background: linear-gradient(145deg, #111, #1a1a1a);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 30px;
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .translator-toggle {
-            background: var(--text-main);
-            color: var(--bg-color);
-            border: none;
-            padding: 10px 24px;
-            border-radius: 30px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-bottom: 20px;
-            transition: background 0.2s ease;
-        }
-
-        .translator-toggle:hover {
-            background: var(--accent-blue);
-            color: white;
-        }
-
-        #legal-text {
-            font-style: italic;
-            color: var(--text-muted);
-            margin-bottom: 10px;
-            font-family: serif;
-        }
-
-        #simple-text {
-            font-weight: 600;
-            font-size: 1.2rem;
-            color: var(--accent-blue);
-            display: none;
-        }
-
+        /* Footer & Amogus */
         .footer {
             text-align: center;
             color: var(--text-muted);
-            font-size: 0.9rem;
+            font-size: 1rem;
             border-top: 1px solid var(--border-color);
-            padding-top: 30px;
-            margin-top: 60px;
+            padding-top: 60px;
+            margin-top: 80px;
+            padding-bottom: 40px;
         }
         
         a {
             color: var(--accent-blue);
             text-decoration: none;
+            font-weight: 600;
+            position: relative;
+        }
+
+        a::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--accent-blue);
+            transform-origin: bottom right;
+            transition: transform 0.25s ease-out;
+        }
+
+        a:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        .amogus-container {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .glowing-droplet {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+            border-radius: 0 50% 50% 50%;
+            transform: rotate(45deg);
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.6), 0 0 40px rgba(14, 165, 233, 0.4);
+            animation: pulse-glow 2s infinite alternate, float 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 15px rgba(14, 165, 233, 0.4); }
+            100% { box-shadow: 0 0 30px rgba(14, 165, 233, 0.8), 0 0 50px rgba(14, 165, 233, 0.5); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: rotate(45deg) translate(0, 0); }
+            50% { transform: rotate(45deg) translate(-5px, -5px); }
+        }
+
+        .amogus-text {
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: #94a3b8;
+            letter-spacing: 2px;
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>Privacy Policy</h1>
-    <div class="subtitle">AI Water Tracker &mdash; Last Updated: June 2026</div>
+<canvas id="rain-canvas"></canvas>
+<div id="custom-cursor"></div>
 
-    <div class="grid">
+<div class="container">
+    <div class="reveal">
+        <h1>Privacy Policy</h1>
+        <div class="subtitle">AI Water Tracker &mdash; Transparent by Design</div>
+    </div>
+
+    <div class="grid reveal">
         <div class="card">
             <div class="card-icon">💧</div>
             <div class="card-title">Zero Prompt Tracking</div>
-            <div class="card-text">We never read, log, or store the content of what you type into any AI.</div>
+            <div class="card-text">We never read, log, or store the content of what you type. Your ideas remain yours.</div>
         </div>
         <div class="card">
             <div class="card-icon">🔒</div>
             <div class="card-title">100% Local Storage</div>
-            <div class="card-text">Your usage data lives entirely on your device. We have no servers to store it on.</div>
+            <div class="card-text">Your data lives entirely on your device. We have no external databases or servers.</div>
         </div>
         <div class="card">
             <div class="card-icon">🚫</div>
             <div class="card-title">No Third Parties</div>
-            <div class="card-text">We don't sell your data because we don't collect your data.</div>
+            <div class="card-text">We don't sell your data because we simply don't collect your data.</div>
         </div>
     </div>
 
-    <div class="translator-box">
-        <h3 style="margin-top: 0;">Legal vs. Simple English</h3>
-        <button class="translator-toggle" onclick="toggleTranslation()">Translate Legal Jargon</button>
-        <div id="legal-text">"The extension utilizes host permissions solely to monitor DOM mutations and network metadata for the purpose of calculating estimated resource expenditure."</div>
-        <div id="simple-text">"We only look at the numbers to count your water footprint. We ignore your private chats."</div>
-    </div>
-
-    <div class="widget-section">
-        <div class="widget-title">Simple Definitions</div>
-
-        <div class="accordion" onclick="toggleAccordion(this)">
-            <div class="accordion-header">
-                What data do we actually collect?
-                <span class="accordion-icon">+</span>
+    <div class="reveal">
+        <h2>How We Handle Your Data</h2>
+        <p style="margin-bottom: 20px; color: var(--text-muted);">Toggle the switch below to see exactly what leaves your computer.</p>
+        <div class="data-widget">
+            <div class="toggle-container on" id="dataToggle" onclick="toggleDataWidget()">
+                <span class="toggle-label">What leaves your browser?</span>
+                <div class="toggle-switch"><div class="toggle-knob"></div></div>
             </div>
-            <div class="accordion-content">
-                We collect <strong>Metadata</strong>. This just means we count that a prompt was sent and roughly how long the response was, so we can calculate the water cost. We absolutely do not collect the text, images, or files you upload to ChatGPT, Gemini, Claude, Grok, or DeepSeek.
-            </div>
-        </div>
-
-        <div class="accordion" onclick="toggleAccordion(this)">
-            <div class="accordion-header">
-                Where is my data stored?
-                <span class="accordion-icon">+</span>
-            </div>
-            <div class="accordion-content">
-                In your browser's <strong>Local Storage</strong>. This is a private folder on your own hard drive. If you uninstall the extension, your water tracking history is deleted forever. We do not have a database.
-            </div>
-        </div>
-
-        <div class="accordion" onclick="toggleAccordion(this)">
-            <div class="accordion-header">
-                Why do you need "Host Permissions"?
-                <span class="accordion-icon">+</span>
-            </div>
-            <div class="accordion-content">
-                To count your prompts, the extension needs permission to "run" on the specific AI websites you visit. We strict-limit this to only the AI sites we track. The extension is asleep on every other website you visit.
+            <div class="widget-result" id="widgetResult">
+                <strong>Absolutely nothing.</strong> All footprint calculations happen offline directly inside your Chrome browser.
             </div>
         </div>
     </div>
 
-    <div class="footer">
-        Questions about your privacy? Contact us at <a href="mailto:your-email@example.com">your-email@example.com</a>.<br>
-        <br>
-        Designed for a sustainable future.
+    <div class="reveal">
+        <h2>Plain English Guarantee</h2>
+        <div class="translator-box">
+            <h3 style="margin-top: 0; color: var(--text-main); margin-bottom: 15px;">Legal vs. Simple English</h3>
+            <button class="translator-toggle" onclick="toggleTranslation()">Translate Legal Jargon</button>
+            <div id="legal-text">"The extension utilizes specific host permissions solely to monitor DOM mutations and network metadata for the express purpose of calculating estimated environmental resource expenditure."</div>
+            <div id="simple-text">"We only look at the background numbers to count your water footprint. We completely ignore your private chats."</div>
+        </div>
+    </div>
+
+    <div class="reveal">
+        <h2>Frequently Asked Questions</h2>
+        <div class="accordion" onclick="toggleAccordion(this)">
+            <div class="accordion-header">
+                What exact data do we collect?
+                <span class="accordion-icon">+</span>
+            </div>
+            <div class="accordion-content">
+                We collect <strong>Metadata</strong>. This means we count that a prompt was sent and calculate roughly how long the AI's response was. This allows us to map the data to published water consumption metrics. We absolutely do not collect the text, images, or files you upload to any AI service.
+            </div>
+        </div>
+
+        <div class="accordion" onclick="toggleAccordion(this)">
+            <div class="accordion-header">
+                Where is my history stored?
+                <span class="accordion-icon">+</span>
+            </div>
+            <div class="accordion-content">
+                In your browser's <strong>Local Storage</strong>. This is a private, sandboxed folder on your own computer's hard drive. If you uninstall the extension, your water tracking history is deleted forever. 
+            </div>
+        </div>
+
+        <div class="accordion" onclick="toggleAccordion(this)">
+            <div class="accordion-header">
+                Why do you ask for "Host Permissions"?
+                <span class="accordion-icon">+</span>
+            </div>
+            <div class="accordion-content">
+                To count your prompts, the extension needs permission to "wake up" on the specific AI websites you visit (like ChatGPT or Gemini). We strictly limit this to only the AI sites we track. The extension remains completely inactive on every other website you visit.
+            </div>
+        </div>
+    </div>
+
+    <div class="footer reveal">
+        Questions, concerns, or feedback? <br>Reach out directly at <a href="mailto:jeanlucponsard10@gmail.com">jeanlucponsard10@gmail.com</a>.<br>
+        
+        <div class="amogus-container">
+            <div class="glowing-droplet"></div>
+            <div class="amogus-text">made by amogus</div>
+        </div>
     </div>
 </div>
 
 <script>
-    // Accordion Logic
+    /* --- Custom Cursor Logic --- */
+    const cursor = document.getElementById('custom-cursor');
+    document.addEventListener('mousemove', (e) => {
+        cursor.style.transform = `translate(${e.clientX - 20}px, ${e.clientY - 20}px)`;
+    });
+
+    /* --- Rain Canvas Effect --- */
+    const canvas = document.getElementById('rain-canvas');
+    const ctx = canvas.getContext('2d');
+    
+    let width, height;
+    let drops = [];
+
+    function initRain() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        drops = [];
+        const dropCount = Math.floor(width / 15); // Density based on screen width
+        
+        for (let i = 0; i < dropCount; i++) {
+            drops.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                l: Math.random() * 1 + 10, // Length
+                v: Math.random() * 4 + 4,  // Velocity
+                o: Math.random() * 0.3 + 0.1 // Opacity
+            });
+        }
+    }
+
+    function drawRain() {
+        ctx.clearRect(0, 0, width, height);
+        ctx.lineCap = 'round';
+        
+        for (let i = 0; i < drops.length; i++) {
+            let p = drops[i];
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p.x, p.y + p.l);
+            ctx.strokeStyle = `rgba(14, 165, 233, ${p.o})`;
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            
+            p.y += p.v;
+            
+            // Reset drop to top
+            if (p.y > height) {
+                p.y = -20;
+                p.x = Math.random() * width;
+            }
+        }
+        requestAnimationFrame(drawRain);
+    }
+
+    window.addEventListener('resize', initRain);
+    initRain();
+    drawRain();
+
+    /* --- Scroll Reveal Animations --- */
+    function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+            var windowHeight = window.innerHeight;
+            var elementTop = reveals[i].getBoundingClientRect().top;
+            var elementVisible = 100;
+            if (elementTop < windowHeight - elementVisible) {
+                reveals[i].classList.add("active");
+            }
+        }
+    }
+    window.addEventListener("scroll", reveal);
+    reveal(); // Trigger on load
+
+    /* --- Widget Interactivity --- */
+    function toggleDataWidget() {
+        const toggle = document.getElementById('dataToggle');
+        const result = document.getElementById('widgetResult');
+        
+        toggle.classList.toggle('on');
+        
+        if(toggle.classList.contains('on')) {
+            result.innerHTML = "<strong>Absolutely nothing.</strong> All footprint calculations happen offline directly inside your Chrome browser.";
+            result.style.background = "#f0f9ff";
+            result.style.color = "#0369a1";
+        } else {
+            result.innerHTML = "You turned it off, but still... <strong>nothing leaves your browser.</strong> Your privacy is hardcoded.";
+            result.style.background = "#f1f5f9";
+            result.style.color = "#475569";
+        }
+    }
+
     function toggleAccordion(element) {
-        // Close others
         const accordions = document.querySelectorAll('.accordion');
         accordions.forEach(acc => {
             if (acc !== element) acc.classList.remove('active');
         });
-        // Toggle current
         element.classList.toggle('active');
     }
 
-    // Translator Logic
     let isTranslated = false;
     function toggleTranslation() {
         const legalText = document.getElementById('legal-text');
@@ -302,6 +606,5 @@
         }
     }
 </script>
-
 </body>
 </html>
