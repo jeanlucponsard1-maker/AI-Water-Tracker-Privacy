@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | AI Water Tracker</title>
+    <style>
+        /* Premium, Minimalist Aesthetic */
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: #141414;
+            --text-main: #ffffff;
+            --text-muted: #888888;
+            --accent-blue: #00A3FF;
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            padding: 80px 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.03em;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 60px;
+        }
+
+        /* Interactive Promise Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            cursor: default;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .card-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Interactive Widgets / Accordions */
+        .widget-section {
+            margin-bottom: 60px;
+        }
+
+        .widget-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .accordion {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.2s ease;
+        }
+
+        .accordion-header:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .accordion-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            color: var(--text-muted);
+        }
+
+        .accordion.active .accordion-content {
+            padding: 0 20px 20px 20px;
+            max-height: 200px;
+        }
+
+        .accordion-icon {
+            color: var(--accent-blue);
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion.active .accordion-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Simple English Translator Widget */
+        .translator-box {
+            background: linear-gradient(145deg, #111, #1a1a1a);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .translator-toggle {
+            background: var(--text-main);
+            color: var(--bg-color);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: background 0.2s ease;
+        }
+
+        .translator-toggle:hover {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        #legal-text {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            font-family: serif;
+        }
+
+        #simple-text {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--accent-blue);
+            display: none;
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 30px;
+            margin-top: 60px;
+        }
+        
+        a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Privacy Policy</h1>
+    <div class="subtitle">AI Water Tracker &mdash; Last Updated: June 2026</div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="card-icon">💧</div>
+            <div class="card-title">Zero Prompt Tracking</div>
+            <div class="card-text">We never read, log, or store the content of what you type into any AI.</div>
+        </div>
+        <div class="card">
+            <div class="card-icon">🔒</div>
+            <div class="card-title">100% Local Storage</div>
+            <div class="card-text">Your usage data lives entirely on your device. We have no servers to store it on.</div>
+        </div>
+        <div class="card">
+            <div class="card-icon">🚫</div>
+            <div class="card-title">No Third Parties</div>
+            <div class="card-text">We don't sell your data because we don't collect your data.</div>
+        </div>
+    </div>
+
+    <div class="translator-box">
+        <h3 style="margin-top: 0;">Legal vs. Simple English</h3>
+        <button class="translator-toggle" onclick="toggleTranslation()">Translate Legal Jargon</button>
+        <div id="legal-text">"The extension utilizes host permissions solely to monitor DOM mutations and network metadata for the purpose of calculating estimated resource expenditure."</div>
+        <div id="simple-text">"We only look at the numbers to count your water footprint. We ignore your private chats."</div>
+    </div>
+
+    <div class="widget-section">
+        <div class="widget-title">Simple Definitions</div>
+
+        <div class="accordion" onclick="toggleAccordion(this)">
+            <div class="accordion-header">
+                What data do we actually collect?
+                <span class="accordion-icon">+</span>
+            </div>
+            <div class="accordion-content">
+                We collect <strong>Metadata</strong>. This just means we count that a prompt was sent and roughly how long the response was, so we can calculate the water cost. We absolutely do not collect the text, images, or files you upload to ChatGPT, Gemini, Claude, Grok, or DeepSeek.
+            </div>
+        </div>
+
+        <div class="accordion" onclick="toggleAccordion(this)">
+            <div class="accordion-header">
+                Where is my data stored?
+                <span class="accordion-icon">+</span>
+            </div>
+            <div class="accordion-content">
+                In your browser's <strong>Local Storage</strong>. This is a private folder on your own hard drive. If you uninstall the extension, your water tracking history is deleted forever. We do not have a database.
+            </div>
+        </div>
+
+        <div class="accordion" onclick="toggleAccordion(this)">
+            <div class="accordion-header">
+                Why do you need "Host Permissions"?
+                <span class="accordion-icon">+</span>
+            </div>
+            <div class="accordion-content">
+                To count your prompts, the extension needs permission to "run" on the specific AI websites you visit. We strict-limit this to only the AI sites we track. The extension is asleep on every other website you visit.
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Questions about your privacy? Contact us at <a href="mailto:your-email@example.com">your-email@example.com</a>.<br>
+        <br>
+        Designed for a sustainable future.
+    </div>
+</div>
+
+<script>
+    // Accordion Logic
+    function toggleAccordion(element) {
+        // Close others
+        const accordions = document.querySelectorAll('.accordion');
+        accordions.forEach(acc => {
+            if (acc !== element) acc.classList.remove('active');
+        });
+        // Toggle current
+        element.classList.toggle('active');
+    }
+
+    // Translator Logic
+    let isTranslated = false;
+    function toggleTranslation() {
+        const legalText = document.getElementById('legal-text');
+        const simpleText = document.getElementById('simple-text');
+        const btn = document.querySelector('.translator-toggle');
+
+        if (!isTranslated) {
+            legalText.style.display = 'none';
+            simpleText.style.display = 'block';
+            btn.innerText = 'Show Legal Jargon';
+            isTranslated = true;
+        } else {
+            legalText.style.display = 'block';
+            simpleText.style.display = 'none';
+            btn.innerText = 'Translate Legal Jargon';
+            isTranslated = false;
+        }
+    }
+</script>
+
+</body>
+</html>
